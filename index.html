@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Code Reviewer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<canvas id="space"></canvas>
+
+<!-- Landing Page -->
+<div id="landing">
+  <div class="landing-content">
+    <div class="logo">
+      <div class="logo-icon">🤖</div>
+      <h1>AI Code Reviewer</h1>
+    </div>
+    <p class="tagline">Your AI-powered code review assistant<br>faster, smarter, better</p>
+    <div class="feature-row">
+      <div class="feature-card"><span>🔍</span><strong>Deep Analysis</strong><p>Finds bugs instantly</p></div>
+      <div class="feature-card"><span>⚡</span><strong>Instant Review</strong><p>Results in seconds</p></div>
+      <div class="feature-card"><span>🛡️</span><strong>Bug Detection</strong><p>Critical issues flagged</p></div>
+    </div>
+    <button class="start-btn" onclick="goToApp()">Let's Get Started 🚀</button>
+    <p class="powered">Powered by OpenRouter API + GitHub API</p>
+  </div>
+</div>
+
+<!-- Main App — Center State -->
+<div id="app" class="hidden-app">
+
+  <!-- Center Input (shown first) -->
+  <div id="center-view">
+    <div class="center-header">
+      <div class="logo">
+        <div class="logo-icon">🤖</div>
+        <h1>AI Code Reviewer</h1>
+      </div>
+      <p class="subtitle">Paste a GitHub PR URL and get an instant AI review</p>
+      <div class="badge-row">
+        <span class="badge badge-purple">🔍 Deep Analysis</span>
+        <span class="badge badge-green">⚡ Instant Review</span>
+        <span class="badge badge-blue">🛡️ Bug Detection</span>
+      </div>
+    </div>
+    <div class="center-input-card">
+      <div class="input-label">GitHub Pull Request URL</div>
+      <div class="input-row">
+        <input type="text" id="pr-url" placeholder="https://github.com/owner/repo/pull/42"/>
+        <button id="review-btn" onclick="startReview()">Review PR →</button>
+      </div>
+    </div>
+    <div id="status" class="status hidden">
+      <div class="spinner"></div>
+      <span id="status-text">Agent is analyzing your PR...</span>
+    </div>
+  </div>
+
+  <!-- Split View (shown after review) -->
+  <div id="split-view" class="hidden-split">
+    <div class="left-panel">
+      <div class="logo small-logo">
+        <div class="logo-icon small-icon">🤖</div>
+        <h1>AI Code Reviewer</h1>
+      </div>
+      <p class="subtitle">Paste another PR URL to review</p>
+      <div class="split-input-card">
+        <div class="input-label">GitHub Pull Request URL</div>
+        <input type="text" id="pr-url-2" placeholder="https://github.com/owner/repo/pull/42"/>
+        <button id="review-btn-2" onclick="startReview2()">Review PR →</button>
+      </div>
+      <div id="status-2" class="status hidden">
+        <div class="spinner"></div>
+        <span id="status-text-2">Analyzing...</span>
+      </div>
+      <div class="left-footer">
+        <span>⚡ Powered by Claude AI</span>
+      </div>
+    </div>
+    <div class="right-panel">
+
+  <!-- Cross button -->
+   <button class="reset-btn" onclick="resetToCenter()" title="Start over">✕</button>
+   <div id="output" class="output">
+      <div id="output" class="output">
+        <div class="output-header">
+          <div class="output-title">
+            <div class="output-dot"></div>
+            Review Complete
+          </div>
+          <button class="copy-btn" onclick="copyReview()">Copy</button>
+        </div>
+        <div class="output-body" id="output-body"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
